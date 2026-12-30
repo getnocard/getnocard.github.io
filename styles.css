@@ -85,3 +85,8 @@ footer.site nav a{color:var(--text);text-decoration:none;font-weight:600}
 .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px;padding-left:20px}
 .guides-grid{margin-top:22px}
 main.page .card h2{margin-top:0;font-size:1.12rem}
+
+.country-field{flex:1 1 220px}
+.country-note{color:var(--muted);font-size:.9rem;margin:12px 2px 0}
+.toggle:has(input:disabled){opacity:.55;cursor:not-allowed}
+@media (max-width:560px){.country-field{flex:1 1 100%}.toggles .toggle{flex:1 1 100%}}

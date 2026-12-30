@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoCard — Genuinely Free Tools Without a Payment Card</title>
-<meta name="description" content="A directory of genuinely free tools, student offers, domains, hosting and courses for people without a payment card, PayPal, or a student email. Filter by category, card requirement, and student-email requirement.">
+<meta name="description" content="A directory of genuinely free tools, student offers, domains, hosting and courses for people without a payment card, PayPal, or a student email. Choose your country and filter by category, card requirement, and student-email requirement.">
 <link rel="canonical" href="https://getnocard.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -42,6 +42,12 @@
 
   <section class="controls" aria-label="Search and filters">
     <div class="row">
+      <div class="field country-field">
+        <label for="country">Your country</label>
+        <select id="country" aria-describedby="country-note">
+          <option value="">All countries</option>
+        </select>
+      </div>
       <div class="field grow">
         <label for="search">Search free offers</label>
         <input type="search" id="search" placeholder="Try: domain, hosting, design, password…" autocomplete="off">
@@ -65,8 +71,9 @@
     <div class="toggles">
       <label class="toggle"><input type="checkbox" id="filter-nocard"> No card required</label>
       <label class="toggle"><input type="checkbox" id="filter-nostudent"> No student email</label>
-      <label class="toggle"><input type="checkbox" id="filter-algeria"> Likely works in Algeria</label>
+      <label class="toggle" id="toggle-country"><input type="checkbox" id="filter-country" disabled> Only likely to work in my country</label>
     </div>
+    <p class="country-note" id="country-note">Choose your country to see which offers are likely to work there. Country status is a guide based on card and student-email requirements — always confirm eligibility on the official site.</p>
   </section>
 
   <p class="count" id="count" role="status" aria-live="polite"></p>
