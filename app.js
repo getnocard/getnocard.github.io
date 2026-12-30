@@ -63,6 +63,14 @@
     return "card";
   }
 
+  // Must match slugify() in scripts/generate-offer-pages.js.
+  function slugify(name) {
+    return name.toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   function countryBadge(tool, country) {
     var status = countryStatus(tool);
     var label, cls;
@@ -103,7 +111,11 @@
     article.appendChild(cat);
 
     var h = document.createElement("h2");
-    h.textContent = tool.name;
+    var titleLink = document.createElement("a");
+    titleLink.className = "card-title";
+    titleLink.href = "offers/" + slugify(tool.name) + ".html";
+    titleLink.textContent = tool.name;
+    h.appendChild(titleLink);
     article.appendChild(h);
 
     var p = document.createElement("p");
@@ -123,6 +135,13 @@
     checked.className = "checked";
     checked.textContent = "Last checked Dec 2026";
     foot.appendChild(checked);
+
+    var details = document.createElement("a");
+    details.className = "details-link";
+    details.href = "offers/" + slugify(tool.name) + ".html";
+    details.textContent = "Details";
+    details.setAttribute("aria-label", "Details for " + tool.name);
+    foot.appendChild(details);
 
     var link = document.createElement("a");
     link.className = "btn";
@@ -233,6 +252,22 @@
     option.textContent = name;
     categoryEl.appendChild(option);
   });
+
+  // Deep links from offer/guide pages: ?category=...&country=...&q=...
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var paramCategory = params.get("category");
+    if (paramCategory && categories.indexOf(paramCategory) !== -1) {
+      categoryEl.value = paramCategory;
+    }
+    var paramCountry = params.get("country");
+    if (paramCountry && COUNTRIES.indexOf(paramCountry) !== -1) {
+      countryEl.value = paramCountry;
+      syncCountryToggle();
+    }
+    var paramQuery = params.get("q");
+    if (paramQuery) searchEl.value = paramQuery;
+  } catch (e) { /* URLSearchParams unavailable: ignore */ }
 
   [searchEl, categoryEl, sortEl, noCardEl, noStudentEl, countryOnlyEl].forEach(function (el) {
     el.addEventListener("input", render);
