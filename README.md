@@ -1,8 +1,10 @@
 # NoCard
 
-An English-first directory of genuinely free tools, student offers, domains,
-hosting and courses for people without a payment card, PayPal, or a student
-email — including what is likely to work from Algeria.
+An English-first directory of 114 genuinely free offers (AI tools, student
+offers, domains, hosting, design, learning, productivity and security) for
+people without a payment card, PayPal, or a student email. Every visitor
+can choose their own country (109 countries) and filter offers by likely
+availability there; country status is a guide, not a guarantee.
 
 Live at https://getnocard.github.io/ (GitHub Pages, organisation `getnocard`).
 Per the owner's decision on 2026-12-30, no custom domain will be connected;
