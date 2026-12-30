@@ -4,7 +4,9 @@ An English-first directory of genuinely free tools, student offers, domains,
 hosting and courses for people without a payment card, PayPal, or a student
 email — including what is likely to work from Algeria.
 
-Future home: https://getnocard.com/ (domain chosen, not yet registered).
+Live at https://getnocard.github.io/ (GitHub Pages, organisation `getnocard`).
+Per the owner's decision on 2026-12-30, no custom domain will be connected;
+the site works only on the github.io address.
 
 ## What is in this folder
 
@@ -15,9 +17,10 @@ Future home: https://getnocard.com/ (domain chosen, not yet registered).
 | `app.js` | Search / filter / sort / rendering logic |
 | `styles.css` | All styling (no external fonts or CDN dependencies) |
 | `about.html` | About page |
-| `contact.html` | Contact page (public email to be added at launch) |
+| `contact.html` | Contact page (via the GitHub organisation page) |
+| `guides/` | Six guides plus a guides index |
 | `privacy.html` | Privacy policy |
-| `sitemap.xml`, `robots.txt` | SEO files for getnocard.com |
+| `sitemap.xml`, `robots.txt` | SEO files for getnocard.github.io |
 | `favicon.svg` | Site icon |
 
 Pure static site: no build step. Works as-is on GitHub Pages and
@@ -53,33 +56,10 @@ and `app.js` when offers are re-verified.
 
 ## Publish on GitHub Pages
 
-1. On GitHub, create a new **public** repository named `nocard`
-   (the Muse GitHub App cannot create repositories, so this step is manual).
-2. Add the `nocard` repository to the Muse GitHub App installation
-   (GitHub Settings → Applications → Muse → Repository access), so the
-   site files can be pushed for you. Alternatively, upload these files
-   yourself through the repository's "Add file" button.
-3. In the repository, go to **Settings → Pages** and set the source to
-   branch `main`, folder `/ (root)`. Save.
-4. The site appears at `https://<your-username>.github.io/nocard/` after a
-   minute or two.
-
-## Connect getnocard.com later
-
-1. Register `getnocard.com` through the GoDaddy for Students offer once
-   student verification is approved (do not submit verification before
-   2027-01-01, to keep the full 60-day redemption window).
-2. Point DNS at the host:
-   - **GitHub Pages:** add the four GitHub Pages A records for the apex
-     domain plus a `www` CNAME to `<your-username>.github.io`, then set the
-     custom domain in Settings → Pages and enable Enforce HTTPS.
-   - **Cloudflare Pages:** connect the repository in Cloudflare Pages
-     (no build command, output directory `/`) and add the custom domain;
-     Cloudflare can manage DNS if the domain's nameservers are moved.
-3. Canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt` already
-   point at `https://getnocard.com/`, so no code changes are needed.
-4. Add a public contact email to `contact.html`, then submit the sitemap
-   in Google Search Console.
+The site is published from the `getnocard/getnocard.github.io` repository
+(branch `main`, root folder) at https://getnocard.github.io/. To update it,
+push the changed files to that repository; GitHub Pages redeploys
+automatically. No custom domain is connected, by the owner's decision.
 
 ## Notes
 

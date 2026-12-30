@@ -78,3 +78,10 @@ footer.site nav a{color:var(--text);text-decoration:none;font-weight:600}
 .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:10}
 .skip:focus{left:10px;top:10px}
 @media (max-width:560px){.hero{padding-top:38px}.field{flex:1 1 100%}}
+
+.meta{color:var(--muted);font-size:.92rem}
+.guides{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:26px 0}
+.guides h2{margin-top:0}
+.guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px;padding-left:20px}
+.guides-grid{margin-top:22px}
+main.page .card h2{margin-top:0;font-size:1.12rem}
