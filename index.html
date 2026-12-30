@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoCard — Genuinely Free Tools Without a Payment Card</title>
+<meta name="description" content="A directory of genuinely free tools, student offers, domains, hosting and courses for people without a payment card, PayPal, or a student email. Filter by category and check what works in Algeria.">
+<link rel="canonical" href="https://getnocard.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoCard">
+<meta property="og:title" content="NoCard — Genuinely Free Tools Without a Payment Card">
+<meta property="og:description" content="Free tools, student offers, domains, hosting and courses for people without a payment card, PayPal, or a student email.">
+<meta property="og:url" content="https://getnocard.com/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NoCard home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b6e4f"/><rect x="10" y="18" width="44" height="30" rx="5" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="12" y1="50" x2="52" y2="14" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/></svg>
+      NoCard
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Free tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Real free tools.<br><span class="hl">No payment card needed.</span></h1>
+    <p class="lead">NoCard lists genuinely free tools, student offers, domains, hosting and courses for people who have no payment card, no PayPal, and no student email — including what is likely to work from Algeria.</p>
+    <p class="checked">Every offer below was last checked in December 2026. Offers change, so always confirm the current terms on the official site.</p>
+  </section>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="row">
+      <div class="field grow">
+        <label for="search">Search free offers</label>
+        <input type="search" id="search" placeholder="Try: domain, hosting, design, password…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="featured">Featured order</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="category">Category, then name</option>
+          <option value="nocard">No-card offers first</option>
+        </select>
+      </div>
+    </div>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="filter-nocard"> No card required</label>
+      <label class="toggle"><input type="checkbox" id="filter-nostudent"> No student email</label>
+      <label class="toggle"><input type="checkbox" id="filter-algeria"> Likely works in Algeria</label>
+    </div>
+  </section>
+
+  <p class="count" id="count" role="status" aria-live="polite"></p>
+
+  <section class="grid" id="results" aria-label="Free offers"></section>
+
+  <div class="empty" id="empty" hidden>
+    <p><strong>No offers match those filters.</strong></p>
+    <p>Try removing a filter or searching for something broader, like “hosting” or “learn”.</p>
+  </div>
+
+  <aside class="note" aria-label="Important note">
+    <p><strong>Please verify before you rely on an offer.</strong> Free tiers, student eligibility and country availability change over time. A badge that says “check eligibility” or “check terms” means the provider decides case by case — for example by school, institution, or country.</p>
+    <p>NoCard is an independent directory. It is not affiliated with, sponsored by, or endorsed by any of the brands listed. All names and trademarks belong to their owners.</p>
+  </aside>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Free tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p>NoCard — genuinely free tools for people without a payment card. Offers last checked December 2026; always verify current terms on the official site.</p>
+  </div>
+</footer>
+
+<script src="tools.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
