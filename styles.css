@@ -104,3 +104,71 @@ table.req th{width:38%;background:var(--chip)}
 .card h2 a.card-title{color:var(--text);text-decoration:none}
 .card h2 a.card-title:hover{color:var(--accent);text-decoration:underline}
 .card .foot .details-link{font-weight:700}
+
+/* ---- UI effects (2026-12-31): glass header, soft cards, hover, scroll reveal ---- */
+:root{
+  --radius:18px;
+  --shadow-soft:0 2px 10px rgba(23,32,43,.05),0 10px 30px rgba(23,32,43,.06);
+  --shadow-lift:0 6px 16px rgba(23,32,43,.08),0 18px 42px rgba(23,32,43,.12);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* Glassmorphism sticky header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);
+  backdrop-filter:blur(14px) saturate(1.5);
+  border-bottom:1px solid rgba(221,228,236,.7);
+  transition:box-shadow .35s var(--ease),background .35s var(--ease);
+}
+header.site.scrolled{background:rgba(255,255,255,.86);box-shadow:0 6px 24px rgba(23,32,43,.10)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.site{background:rgba(255,255,255,.96)}
+}
+.logo{transition:transform .3s var(--ease),color .3s var(--ease)}
+.logo:hover{transform:translateY(-1px);color:var(--accent)}
+nav.main a,footer.site nav a{transition:color .25s var(--ease)}
+nav.main a{position:relative;padding-bottom:2px}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;
+  background:var(--accent);border-radius:2px;transform:scaleX(0);transform-origin:left;
+  transition:transform .3s var(--ease)}
+nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+
+/* Rounded corners + soft shadows instead of sharp frames */
+.card,.controls,.guides,.note,.empty,table.req{
+  border-color:rgba(221,228,236,.85);box-shadow:var(--shadow-soft)}
+input[type="search"],select{border-radius:12px;
+  transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+input[type="search"]:hover,select:hover{border-color:#b9c9d6}
+input[type="search"]:focus,select:focus{border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(11,110,79,.15);outline:none}
+
+/* Smooth hover motion: cards, buttons, toggles, badges */
+.card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:rgba(11,110,79,.35)}
+.btn{border-radius:12px;box-shadow:0 2px 8px rgba(11,110,79,.25);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,110,79,.32)}
+.btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(11,110,79,.25)}
+.toggle{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.toggle:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);border-color:rgba(11,110,79,.4)}
+.badge{transition:transform .25s var(--ease)}
+.card:hover .badge{transform:translateY(-1px)}
+.card h2 a.card-title,.details-link,.breadcrumb a{transition:color .25s var(--ease)}
+.guide-links a,.related a{transition:color .25s var(--ease)}
+
+/* Scroll reveal (classes added by effects.js only; no JS = content visible) */
+.reveal{opacity:0}
+.reveal.inview{animation:reveal-rise .7s var(--ease) both;animation-delay:var(--reveal-delay,0s)}
+@keyframes reveal-rise{
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1}
+  .card:hover,.btn:hover,.toggle:hover,.logo:hover{transform:none}
+}
